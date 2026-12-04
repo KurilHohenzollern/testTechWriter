@@ -1,5 +1,4 @@
-# testTechWriter
-Просто пример к сопроводительному письму на вакансию Технического Писателя
+[English](README.md) | [Русский](README.ru.md)
 
 # Guard AI System
 
