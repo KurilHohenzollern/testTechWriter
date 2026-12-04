@@ -1,0 +1,47 @@
+# Guard archetypes configuration | Конфигурация архетипов охранников (guard_presets.yaml)
+version: "1.2"
+
+guard_archetypes:
+  - archetype_id: "guard_standard_armed"
+    description:
+      en: "Armed patrol guard equipped with a full gear loadout"
+      ru: "Вооружённый патрульный с полным набором снаряжения"
+    perception:
+      sight_radius: 1500
+      shout_alert_radius: 2500
+      combat_sound_radius: 4000
+    patrol:
+      selection_mode: "random"
+      allowed_routes:
+        - "PerimeterWall"
+        - "MainGate"
+        - "WarehouseZone"
+    inventory:
+      - item_type: "Flashlight"
+        quantity: 1
+        required: true
+      - item_type: "Pistol"
+        quantity: 1
+        ammo: 24
+      - item_type: "Donut"
+        quantity: 1
+
+  - archetype_id: "guard_watchman_unarmed"
+    description:
+      en: "Unarmed watchman (uses a flashlight to illuminate and blind targets in combat)"
+      ru: "Невооружённый сторож (в бою подсвечивает и слепит цель фонариком)"
+    perception:
+      sight_radius: 1400
+      shout_alert_radius: 2800
+      combat_sound_radius: 4000
+    patrol:
+      selection_mode: "random"
+      allowed_routes:
+        - "AdminBuilding"
+        - "WarehouseZone"
+    inventory:
+      - item_type: "Flashlight"
+        quantity: 1
+        required: true
+      - item_type: "Donut"
+        quantity: 2
