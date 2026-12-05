@@ -54,6 +54,14 @@ Each guard carries a set of items (`EGuardItemType`). The **`Flashlight` slot is
 | `WarehouseZone` | `3` | Patrol through the warehouse area |
 | `AdminBuilding` | `4` | Patrol inside the administrative building |
 
+### ECombatAction — Combat Actions
+
+| Value | Code | Description |
+| :--- | :--- | :--- |
+| `None` | `0` | Out of combat (no active combat action) |
+| `PistolAttack` | `1` | Fires pistol at the target (requires `Pistol` in inventory) |
+| `FlashlightBlind` | `2` | Blinds target with flashlight and broadcasts coordinates (used when no pistol is equipped) |
+
 ---
 
 ## 5. Network State Synchronization Format (JSON)

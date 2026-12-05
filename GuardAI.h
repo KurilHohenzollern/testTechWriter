@@ -7,16 +7,6 @@
 //Контроллер ИИ охранника: патрулирование, реакция на тревогу, бой.
 //Guard AI Controller: patrolling, alert response, combat.
 
-// Доступные маршруты патрулирования (выбираются рандомно)
-// Available patrole routes (selected randomly on initiliazation)
-enum class EPatrolRoute : uint8_t {
-    None = 0,
-    PerimeterWall = 1,   // Обход внешнего периметра 
-    MainGate = 2,        // Пост у главных ворот
-    WarehouseZone = 3,   // Складская зона
-    AdminBuilding = 4    // Административный корпус
-};
-
 // Текущее состояние ИИ охранника
 // Current AI Guard state
 enum class EGuardState : uint8_t {
@@ -25,11 +15,30 @@ enum class EGuardState : uint8_t {
     Combat = 2           // Активный бой 
 };
 
+// Доступные маршруты патрулирования (выбираются рандомно)
+// Available patrol routes (selected randomly on initialization)
+enum class EPatrolRoute : uint8_t {
+    None = 0,
+    PerimeterWall = 1,   // Обход внешнего периметра 
+    MainGate = 2,        // Пост у главных ворот
+    WarehouseZone = 3,   // Складская зона
+    AdminBuilding = 4    // Административный корпус
+};
+
+// Доступные боевые действия охранника (выбираются автоматически в зависимости от инвентаря)
+// Available guard combat actions (selected automatically based on inventory)
+enum class ECombatAction : uint8_t {
+    None = 0,            // Вне боя | Out of combat
+    PistolAttack = 1,    // Стрельба из пистолета (при наличии в инвентаре) | Ranged pistol fire (if equipped)
+    FlashlightBlind = 2  // Ослепление фонариком | Blinding target with flashlight
+};
+
+
 // Типы предметов в инвентаре охранника
 enum class EGuardItemType : uint8_t {
     Flashlight = 0,      // Обязательный предмет (есть у 100% охранников) | Mandatory item (present on 100% of guards)
-    Pistol = 1,          // Огнестрельное оружие (опционально) | Firearm (optinal)
-    Donut = 2            // Восстанавливает выносливость вне боя (опционально) | Restores stamina outside of combat (optinal)
+    Pistol = 1,          // Огнестрельное оружие (опционально) | Firearm (optional)
+    Donut = 2            // Восстанавливает выносливость вне боя (опционально) | Restores stamina outside of combat (optional)
 };
 
 // Слот инвентаря
@@ -40,7 +49,7 @@ struct FInventorySlot {
 };
 
 // Конфигурация восприятия и поведения охранника
-// Guard preception and behavior configuration
+// Guard perception and behavior configuration
 struct FGuardConfig {
     uint32_t GuardId;
     EPatrolRoute AssignedRoute;
@@ -61,6 +70,7 @@ public:
 
 private:
     EGuardState CurrentState = EGuardState::Patrolling;
+    ECombatAction CurrentCombatAction = ECombatAction::None;
     FGuardConfig ActiveConfig;
 
     void SelectRandomPatrolRoute();
