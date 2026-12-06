@@ -43,16 +43,18 @@ enum class EGuardItemType : uint8_t {
 
 // Слот инвентаря
 struct FInventorySlot {
-    EGuardItemType ItemType;
-    int32_t Quantity;
-    bool bIsEquipped;
+    EGuardItemType ItemType = EGuardItemType::Flashlight;       // Тип предмета в слоте
+    int32_t Quantity = 0;                                       // Количество единиц предмета | Item stack quantity
+    int32_t Ammo = 0;                                           // Текущий боезапас пистолет | Current ammo count for Pistol
+    bool bIsEquipped = false;                                   // Экипирован ли предмет в данный момент | Whether the item is currently equipped
 };
 
 // Конфигурация восприятия и поведения охранника
 // Guard perception and behavior configuration
 struct FGuardConfig {
-    uint32_t GuardId;
-    EPatrolRoute AssignedRoute;
+    uint32_t GuardId = 0;                                   // Уникальный ID охранника | Unique guard ID
+    EPatrolRoute AssignedRoute = EPatrolRoute::None;        // Назначенный маршрут патрулирования | Assigned patrol route
+    std::vector<EPatrolRoute> AllowedRoutes;                // Доступные маршруты для архетипа (из YAML) | Allowed patrol routes for the archetype (from YAML)
     float SightRadius = 1500.0f;          // Радиус визуального обнаружения (см) | Visual detection radius (cm)
     float ShoutAlertRadius = 2500.0f;     // Радиус слышимости крика "Враг!" (см) | Hearing radius for the "Enemy!" shout (cm)
     float CombatSoundRadius = 4000.0f;    // Радиус слышимости звуков боя (см) | Hearing radius for combat sounds (cm)
@@ -71,6 +73,7 @@ public:
 private:
     EGuardState CurrentState = EGuardState::Patrolling;
     ECombatAction CurrentCombatAction = ECombatAction::None;
+    uint64_t CurrentTargetId = 0;                   // ID текущей цели в бою (0 — цель отсутствует) | Current combat target ID (0 if none)
     FGuardConfig ActiveConfig;
 
     void SelectRandomPatrolRoute();

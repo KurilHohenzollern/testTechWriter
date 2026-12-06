@@ -16,15 +16,19 @@ guard_archetypes:
         - "PerimeterWall"
         - "MainGate"
         - "WarehouseZone"
-    inventory:
+      inventory:
       - item_type: "Flashlight"
         quantity: 1
+        is_equipped: true
         required: true
       - item_type: "Pistol"
         quantity: 1
         ammo: 24
+        is_equipped: false
       - item_type: "Donut"
         quantity: 1
+        is_equipped: false
+
 
   - archetype_id: "guard_watchman_unarmed"
     description:
@@ -42,6 +46,8 @@ guard_archetypes:
     inventory:
       - item_type: "Flashlight"
         quantity: 1
+        is_equipped: true
         required: true
       - item_type: "Donut"
         quantity: 2
+        is_equipped: false
