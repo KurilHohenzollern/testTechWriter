@@ -1,5 +1,7 @@
 [English](README.md) | [Русский](README.ru.md)
 
+> **For Recruiters:** Not familiar with code? Check out the **[plain-language overview (ARCHITECTURE.md)](./ARCHITECTURE.md)** *(in Russian)* — a jargon-free explanation of what each file does and how everything works together.
+
 # Guard AI System
 
 Technical specification for the NPC guard behavior, perception, and inventory management module.
