@@ -16,6 +16,7 @@ Guard behavior is driven by three core states (`EGuardState`):
 
 ![AI State Machine Diagram](./diagramAIpatrol.png)
 
+> **Note:** The diagram above is a conceptual visualization of the core loop, provided by the game designer for reference. The authoritative description of state transitions is the text in this document. Where they differ, this specification takes precedence.
 ---
 
 ## 2. Alert and Response Mechanics
@@ -24,6 +25,16 @@ Guard behavior is driven by three core states (`EGuardState`):
 | :--- | :--- | :--- |
 | **Visual Contact** | An enemy enters the field of view within `SightRadius` (1500 cm) | 1. Transitions to the `Combat` state.<br>2. Broadcasts an `"Enemy!"` sound event (`BroadcastShout`) within `ShoutAlertRadius` (2500 cm).<br>3. Executes a combat action (`ExecuteCombatAction`). |
 | **Alert or Combat Sound** | Receives an `"Enemy!"` shout event (up to 2500 cm) or gunshot sounds (up to 4000 cm) | 1. If currently `Patrolling`, transitions to `Investigating`.<br>2. Plots a path to the sound source coordinates.<br>3. Transitions to `Combat` upon establishing visual contact with the target. |
+
+### Perception Radius: Defaults and Per-Archetype Overrides
+
+Default values are defined in `FGuardConfig`. Each guard archetype in `guard_presets.yaml` may override them via its `perception` block.
+
+| Parameter | Default | `guard_standard_armed` | `guard_watchman_unarmed` |
+| :--- | :---: | :---: | :---: |
+| `SightRadius` (visual detection) | 1500 cm | 1500 cm | **1400 cm** |
+| `ShoutAlertRadius` (hearing for "Enemy!" shouts) | 2500 cm | 2500 cm | **2800 cm** |
+| `CombatSoundRadius` (hearing for gunshots/combat) | 4000 cm | 4000 cm | 4000 cm |
 
 ---
 
@@ -54,7 +65,7 @@ Each guard carries a set of items (`EGuardItemType`). The **`Flashlight` slot is
 | `WarehouseZone` | `3` | Patrol through the warehouse area |
 | `AdminBuilding` | `4` | Patrol inside the administrative building |
 
-### ECombatAction — Combat Actions
+### `ECombatAction` — Combat Actions
 
 | Value | Code | Description |
 | :--- | :--- | :--- |
